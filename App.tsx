@@ -1,7 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
-import LoginView from './view/Login';
+import { LoginView } from './view/Login';
 import { MainNavigator } from './navegacao/navigationDefinition';
 // import RegisterView from './view/RegisterView';
 import { MainContext } from './contexto/mainContext';
@@ -26,7 +26,6 @@ export default function App() {
     }}>
       <NavigationContainer>
         <View style={styles.container}>
-          <Text>MOTTHRU</Text>
           <StatusBar style="auto" />
           <Navigator initialRouteName="Entrar" screenOptions={{ headerShown: false }}>
             <Screen name="Entrar" component={LoginView} />
