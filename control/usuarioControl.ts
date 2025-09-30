@@ -5,6 +5,7 @@ import { Usuario, UsuarioErro } from '../model/usuario';
 import { MainStackNavigationProp } from '../navegacao/navigationDefinition';
 import { useNavigation } from '@react-navigation/native';
 import { MainContext } from '../contexto/mainContext';
+import { authService } from '../service/authService';
 
 const usuarioLimpo: Usuario = {
     email: "", senha: ""
@@ -31,7 +32,6 @@ const useUsuarioControl = () => {
                 setToken(tokenRecebido ?? null);
                 setEmail(usuario.email);
                 navigation.navigate("Home", { screen: "Home" });
-                // navigation.navigate("Profile");
             } else {
                 setMensagem(texto);
                 setStatus("erro");
@@ -44,23 +44,51 @@ const useUsuarioControl = () => {
             setLoading(false);
         }
 
-    const logar = () => {
-        setLoading(true);
+    const login = async () => {
         setUsuarioErro({});
         usuarioLogin(usuario, callback);
+        setLoading(true);
+        setMensagem("");
+        setStatus("");
+        setUsuarioErro({});
+        try {
+        const { user, error } = await authService.signIn(usuario.email, (usuario as any).senha);
+        if (error) {
+            setMensagem(error);
+            setStatus('erro');
+            if (error.toLowerCase().includes('senha')) setUsuarioErro((p) => ({ ...p, senha: error }));
+            if (error.toLowerCase().includes('email')) setUsuarioErro((p) => ({ ...p, email: error }));
+            return;
+        }
+        setStatus('ok');
+        setMensagem('Login bem sucedido');
+        navigation.navigate("Home", { screen: "Home" });
+        } finally {
+        setLoading(false);
+        }
     }
 
-    const registrar = () => {
+    const logout = async () => {
+        setLoading(true);
+        try {
+            await authService.signOut();
+            navigation.replace('Entrar');
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    const register = () => {
         setLoading(true);
         setUsuarioErro({});
         usuarioRegistro(usuario, callback);
     }
 
-    const navegarRegistro = () => {
+    const navigateRegistro = () => {
         navigation.navigate("Registrar");
     }
 
-    const navegarLogin = () => {
+    const navigateLogin = () => {
         navigation.navigate("Entrar");
     }
 
@@ -73,8 +101,8 @@ const useUsuarioControl = () => {
     return {
         usuario, usuarioErro,
         loading, mensagem, status,
-        handlerInput, logar, registrar,
-        navegarRegistro, navegarLogin
+        handlerInput, login, logout, register,
+        navigateRegistro, navigateLogin
     }
 }
 
