@@ -115,4 +115,54 @@ const loginStyles = StyleSheet.create({
   },
 });
 
-export { loginStyles }
+const homeStyles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: "#fff",
+    },
+    header: {
+        backgroundColor: "#1c1c1c",
+        paddingTop: 40,
+        paddingHorizontal: 20,
+        paddingBottom: 20,
+    },
+    welcome: {
+        color: "#fff",
+        fontSize: 14,
+    },
+    userName: {
+        color: "#fff",
+        fontSize: 16,
+        fontWeight: "bold",
+    },
+    content: {
+        flex: 1,
+        padding: 20,
+    },
+    title: {
+        fontSize: 18,
+        fontWeight: "bold",
+        marginBottom: 20,
+    },
+    buttonGrid: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        justifyContent: "space-between",
+    },
+    actionButton: {
+        backgroundColor: "#0c8f41",
+        width: "48%",
+        paddingVertical: 20,
+        borderRadius: 12,
+        marginBottom: 15,
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    buttonText: {
+        color: "#fff",
+        fontWeight: "bold",
+        textAlign: "center",
+    },
+});
+
+export { loginStyles, homeStyles }
