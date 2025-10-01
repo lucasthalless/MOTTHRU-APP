@@ -1,3 +1,14 @@
+/*
+    (Stack Navigation)          (Tab Navigation)
+    Navegação Principal         Navegacao Home
+
+    Login                       MotoFormulario
+    Registrar                   MotoLista
+    Home
+    Moto                     
+
+*/
+
 import { BottomTabNavigationProp, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { createStackNavigator, StackNavigationProp } from '@react-navigation/stack';
@@ -7,7 +18,6 @@ type MainStackParamList = {
     Registrar: undefined;
     Profile: undefined;
     Home: NavigatorScreenParams<HomeStackParamList>;
-
 }
 
 type HomeStackParamList = {
