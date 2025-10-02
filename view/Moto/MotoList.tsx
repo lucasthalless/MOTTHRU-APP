@@ -7,7 +7,8 @@ const MotoListView: React.FC<any> = () => {
 
   const {
     motoLista,
-    apagar
+    apagar,
+    navigateToMotoForm
   } = useMotoControl()
 
   return (
@@ -27,6 +28,10 @@ const MotoListView: React.FC<any> = () => {
           </View>
         )}
       />
+
+      <TouchableOpacity onPress={navigateToMotoForm}>
+        Cadastrar moto
+      </TouchableOpacity>
     </View>
   );
 }

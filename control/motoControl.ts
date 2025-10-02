@@ -116,21 +116,26 @@ const useMotoControl = () => {
         carregarMotos(callbackCarregar);
     }
 
-    const handlerInput = (texto: string | number, nomeCampo: string) => {
-        const novaMoto = { ...moto };
-        novaMoto[nomeCampo as keyof typeof novaMoto] = texto;
-        setMoto(novaMoto);
-    }
+    // const handlerInput = (texto: string | number, nomeCampo: keyof typeof motoLimpa) => {
+    //     const novaMoto = { ...moto };
+    //     novaMoto[nomeCampo] = texto;
+    //     setMoto(novaMoto);
+    // }
 
     const navigateToMotoListagem = () => {
         navigation.navigate("MotoListagem");
     }
 
+    const navigateToMotoForm = () => {
+        navigation.navigate("MotoForm");
+    }
+
     return {
         moto, motoLista,
-        handlerInput, salvar, carregar, apagar, atualizar,
+        // handlerInput,
+        salvar, carregar, apagar, atualizar,
         loading, mensagem, motoErro, status,
-        navigateToMotoListagem
+        navigateToMotoListagem, navigateToMotoForm
     }
 }
 

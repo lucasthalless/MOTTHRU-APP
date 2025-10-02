@@ -3,7 +3,7 @@ import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, Modal, Styl
 import { useMotoControl } from '../../control/motoControl';
 
 const MotoFormView: React.FC<any> = ({ navigation }) => {
-  const { moto, handlerInput, salvar, loading } = useMotoControl();
+  const { moto, salvar, loading } = useMotoControl();
 
   return (
     <View style={styles.container}>
@@ -18,7 +18,7 @@ const MotoFormView: React.FC<any> = ({ navigation }) => {
         style={styles.input}
         placeholder="Ex: ABC-1234"
         value={moto.placa}
-        onChangeText={txt => handlerInput(txt, 'placa')}
+        // onChangeText={txt => handlerInput(txt, 'placa')}
       />
 
       <Text style={styles.label}>CHASSI</Text>
@@ -26,7 +26,7 @@ const MotoFormView: React.FC<any> = ({ navigation }) => {
         style={styles.input}
         placeholder="Número do chassi"
         value={moto.chassi}
-        onChangeText={txt => handlerInput(txt, 'chassi')}
+        // onChangeText={txt => handlerInput(txt, 'chassi')}
       />
 
       <Text style={styles.label}>NÚMERO DO MOTOR</Text>
@@ -34,7 +34,7 @@ const MotoFormView: React.FC<any> = ({ navigation }) => {
         style={styles.input}
         placeholder="Número do motor"
         value={moto.numMotor}
-        onChangeText={txt => handlerInput(txt, 'motor')}
+        // onChangeText={txt => handlerInput(txt, 'motor')}
       />
 
       {/* <Text style={styles.label}>STATUS</Text>
