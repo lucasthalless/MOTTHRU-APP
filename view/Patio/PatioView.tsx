@@ -1,11 +1,26 @@
-import { View, Text } from "react-native";
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { useMotoControl } from '../../control/motoControl';
 
 const PatioView: React.FC<any> = () => {
+
+  const { motoLista } = useMotoControl()
+
   return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text>Patio</Text>
+    <View style={styles.container}>
+      <Text>Patio </Text>
+
+      <Text style={{ fontSize: 28 }}>{motoLista.length}</Text>
+      <Text>motos liberadas para locação</Text>
     </View>
   );
 }
 
-export { PatioView };
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0c8f41',
+  }
+});
+
+export { PatioView }
