@@ -21,7 +21,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     } else {
       theme = mode === 'dark' ? darkTheme : lightTheme;
     }
-  }, [mode, colorScheme]);
+  }, [mode, setMode, colorScheme]);
 
   return (
     <ThemeContext.Provider value={{ theme, mode, setMode }}>

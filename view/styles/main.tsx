@@ -57,7 +57,6 @@ const loginStyles = StyleSheet.create({
     height: 80,
     marginHorizontal: "auto",
     paddingVertical: 20,
-    flex: 1
   },
 
   card: {
