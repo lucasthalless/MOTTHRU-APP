@@ -1,19 +1,17 @@
 import React from 'react';
 import { View, Text, FlatList, StyleSheet, Image, TouchableOpacity } from 'react-native';
-import { Moto } from '../../model/moto';
-
-const mockMotos: Moto[] = [
-  { id: 1, placa: 'ABC1234', chassi: '12345678901234567', numMotor: 'MTR12345', patioId: 1 },
-  { id: 2, placa: 'XYZ9876', chassi: '98765432109876543', numMotor: 'MTR67890', patioId: 2 },
-];
+import { useMotoControl } from '../../control/motoControl';
 
 const MotoListView: React.FC<any> = () => {
+
+  const { motoLista } = useMotoControl()
+
   return (
     <View style={styles.container}>
       <Text>Lista de motos</Text>
 
       <FlatList
-        data={mockMotos}
+        data={motoLista}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
           <View style={styles.card}>
