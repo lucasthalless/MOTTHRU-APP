@@ -63,7 +63,7 @@ const useMotoControl = () => {
         setLoading(true);
         setMotoErro({});
         if (moto.id) {
-            atualizarMoto(String(moto.id), moto, callbackAtualizar);
+            atualizarMoto(moto.id, moto, callbackAtualizar);
         } else {
             salvarMoto(moto, callback);
         }
@@ -82,15 +82,15 @@ const useMotoControl = () => {
             setLoading(false);
         }
 
-    const apagar = (id: string) => {
+    const apagar = (id: number) => {
         setLoading(true);
         setMotoErro({});
         apagarMoto(id, callbackApagar);
     }
 
-    const atualizar = (id: string) => {
+    const atualizar = (id: number) => {
         const motosSelecionadas = motoLista
-            .filter((c: Moto) => String(c.id) == id)
+            .filter((c: Moto) => c.id == id)
         if (motosSelecionadas.length > 0) {
             setMoto(motosSelecionadas[0]);
             navigation.navigate("MotoForm");
@@ -122,10 +122,15 @@ const useMotoControl = () => {
         setMoto(novaMoto);
     }
 
+    const navigateToMotoListagem = () => {
+        navigation.navigate("MotoListagem");
+    }
+
     return {
         moto, motoLista,
         handlerInput, salvar, carregar, apagar, atualizar,
-        loading, mensagem, motoErro, status
+        loading, mensagem, motoErro, status,
+        navigateToMotoListagem
     }
 }
 

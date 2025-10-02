@@ -33,7 +33,7 @@ const salvarApi = (moto: Moto, callback: CallBackSalvar) => {
         });
 }
 
-const apagarApi = (id: string, callback: CallBackApagar) => {
+const apagarApi = (id: number, callback: CallBackApagar) => {
     console.log("salvarApi(): acionado");
     apiMoto.delete(`/moto/${id}`)
         .then(() => {
@@ -45,7 +45,7 @@ const apagarApi = (id: string, callback: CallBackApagar) => {
 }
 
 const atualizarApi = (
-    id: string, moto: Moto,
+    id: number, moto: Moto,
     callback: CallBackAtualizar
 ) => {
     console.log("atualizarApi(): acionado");

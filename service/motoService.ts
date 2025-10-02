@@ -22,7 +22,7 @@ const salvarMoto = (moto: Moto, callback: CallBackSalvar) => {
 
 
 const atualizarMoto = (
-    id: string, moto: Moto,
+    id: number, moto: Moto,
     callback: CallBackAtualizar
 ) => {
     console.log("servico:atualizarMoto() - acionado");
@@ -42,7 +42,7 @@ const atualizarMoto = (
         })
 }
 
-const apagarMoto = (id: string, callback: CallBackApagar) => {
+const apagarMoto = (id: number, callback: CallBackApagar) => {
     console.log("servico:apagarMoto() - acionado");
     apagarApi(id, callback);
 }
