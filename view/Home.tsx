@@ -1,22 +1,24 @@
 import React from "react";
-import { View, Text, TouchableOpacity } from "react-native";
-import { useUsuarioControl } from "../control/usuarioControl";
+import { View, Text, TouchableOpacity, Image } from "react-native";
 import { homeStyles } from "./styles/main";
 
 const HomeView: React.FC<any> = () => {
 
-  const {
-    loading, usuario,
-    handlerInput, login,
-    navigateRegistro,
-    mensagem, status
-  } = useUsuarioControl();
-
     return (
         <View style={homeStyles.container}>
             <View style={homeStyles.header}>
-                <Text style={homeStyles.welcome}>BEM-VINDO(A),</Text>
-                <Text style={homeStyles.userName}>${usuario.email.substring(usuario.email.indexOf("@"))}!</Text>
+                <View style={homeStyles.userInfo}>
+                <Image
+                    source={require('../assets/profile.png')}
+                    style={homeStyles.avatar}
+                />
+                <Text style={homeStyles.welcome}>
+                    BEM-VINDO(A)!
+                </Text>
+                </View>
+                <TouchableOpacity>
+                <Text style={homeStyles.bell}>🔔</Text>
+                </TouchableOpacity>
             </View>
 
             <View style={homeStyles.content}>
