@@ -39,10 +39,10 @@ const MotoNavigator = createStackNavigator<MotoStackParamList>();
 
 type MainStackNavigationProp = StackNavigationProp<MainStackParamList, "Entrar">;
 type MotoStackNavigatorProp = StackNavigationProp<MotoStackParamList, "MotoListagem">;
-type MotoBottomTabNavigationProp = BottomTabNavigationProp<HomeStackParamList, "Home">;
+type HomeBottomTabNavigationProp = BottomTabNavigationProp<HomeStackParamList, "Home">;
 
 export {
     MainStackParamList, HomeStackParamList,
     HomeNavigator, MainNavigator, MotoNavigator,
-    MainStackNavigationProp, MotoBottomTabNavigationProp, MotoStackNavigatorProp
+    MainStackNavigationProp, HomeBottomTabNavigationProp, MotoStackNavigatorProp
 };

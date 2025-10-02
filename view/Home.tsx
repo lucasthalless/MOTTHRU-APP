@@ -2,10 +2,14 @@ import React from "react";
 import { View, Text, TouchableOpacity, Image } from "react-native";
 import { homeStyles } from "./styles/main";
 import { useTheme } from "../context/themeContext";
+import { useMotoControl } from "../control/motoControl";
+import { usePatioControl } from "../control/patioControl";
 
 const HomeView: React.FC<any> = () => {
 
     const { theme, setTheme, colors } = useTheme();
+    const { navigateToMotoListagem } = useMotoControl();
+    const { navigateToPatio } = usePatioControl();
 
     return (
         <View style={{...homeStyles.container, backgroundColor: colors.background }}>
@@ -28,20 +32,12 @@ const HomeView: React.FC<any> = () => {
                 <Text style={homeStyles.title}>O que vamos fazer hoje?</Text>
 
                 <View style={homeStyles.buttonGrid}>
-                    <TouchableOpacity style={homeStyles.actionButton}>
-                        <Text style={homeStyles.buttonText}>Cadastrar nova moto</Text>
+                    <TouchableOpacity style={homeStyles.actionButton} onPress={navigateToMotoListagem}>
+                        <Text style={homeStyles.buttonText}>Consultar motos</Text>
                     </TouchableOpacity>
 
-                    <TouchableOpacity style={homeStyles.actionButton}>
-                        <Text style={homeStyles.buttonText}>Atualizar status</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity style={homeStyles.actionButton}>
-                        <Text style={homeStyles.buttonText}>Consultar status</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity style={homeStyles.actionButton}>
-                        <Text style={homeStyles.buttonText}>Deletar registros</Text>
+                    <TouchableOpacity style={homeStyles.actionButton} onPress={navigateToPatio}>
+                        <Text style={homeStyles.buttonText}>Consultar pátio</Text>
                     </TouchableOpacity>
                 </View>
             </View>
