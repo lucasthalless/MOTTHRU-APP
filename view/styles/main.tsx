@@ -1,5 +1,42 @@
 import { Dimensions, StyleSheet } from "react-native";
 
+export interface ThemeColors {
+  colors: {
+    background: string
+    textPrimary: string
+    primary: string
+    card: string
+  },
+  statusBarStyle: string
+  theme: string
+}
+
+export const lightTheme: ThemeColors = {
+  colors: {
+    background: '#FFFFFF',
+    textPrimary: '#000000',
+    primary: '#007AFF',
+    card: '#F2F2F7',
+  },
+  statusBarStyle: 'dark',
+  theme: 'light',
+};
+
+export const darkTheme: ThemeColors = {
+  colors: {
+    background: '#000000',
+    textPrimary: '#FFFFFF',
+    primary: '#0A84FF',
+    card: '#1C1C1E',
+  },
+  statusBarStyle: 'light',
+  theme: 'dark',
+};
+
+export const themes = {
+  light: lightTheme,
+  dark: darkTheme,
+};
 
 const GREEN = '#2f8b3a';
 const LIGHT_GREEN = 'rgba(255,255,255,0.18)';
@@ -121,7 +158,6 @@ const loginStyles = StyleSheet.create({
 const homeStyles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
   },
   header: {
     flexDirection: 'row',

@@ -1,11 +1,14 @@
 import React from "react";
 import { View, Text, TouchableOpacity, Image } from "react-native";
 import { homeStyles } from "./styles/main";
+import { useTheme } from "../context/themeContext";
 
 const HomeView: React.FC<any> = () => {
 
+    const { theme, setTheme, colors } = useTheme();
+
     return (
-        <View style={homeStyles.container}>
+        <View style={{...homeStyles.container, backgroundColor: colors.background }}>
             <View style={homeStyles.header}>
                 <View style={homeStyles.userInfo}>
                 <Image
@@ -16,8 +19,8 @@ const HomeView: React.FC<any> = () => {
                     BEM-VINDO(A)!
                 </Text>
                 </View>
-                <TouchableOpacity>
-                <Text style={homeStyles.bell}>🔔</Text>
+                <TouchableOpacity onPress={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+                    <Text style={homeStyles.bell}>{theme === 'dark' ? '☀️' : '🌙'}</Text>
                 </TouchableOpacity>
             </View>
 

@@ -8,6 +8,7 @@ import { MainContext } from './context/mainContext';
 import { useState } from 'react';
 import { RegisterView } from './view/Register';
 import { BottomTabs } from './navigation/homeBottomTabs';
+import { ThemeProvider } from './context/themeContext';
 // import ProfileView from './view/ProfileView';
 
 const { Screen, Navigator } = MainNavigator;
@@ -26,16 +27,18 @@ export default function App() {
     <MainContext.Provider value={{
       token, setToken, email, setEmail, fecharSessao
     }}>
-      <NavigationContainer>
-        <View style={styles.container}>
-          <StatusBar style="auto" />
-          <Navigator initialRouteName="Entrar" screenOptions={{ headerShown: false }}>
-            <Screen name="Entrar" component={LoginView} />
-            <Screen name="Home" component={BottomTabs} />
-            <Screen name="Registrar" component={RegisterView} />
-          </Navigator>
-        </View>
-      </NavigationContainer>
+      <ThemeProvider>
+        <NavigationContainer>
+          <View style={styles.container}>
+            <StatusBar style="auto" />
+            <Navigator initialRouteName="Entrar" screenOptions={{ headerShown: false }}>
+              <Screen name="Entrar" component={LoginView} />
+              <Screen name="Home" component={BottomTabs} />
+              <Screen name="Registrar" component={RegisterView} />
+            </Navigator>
+          </View>
+        </NavigationContainer>
+      </ThemeProvider>
     </MainContext.Provider>
   );
 }
