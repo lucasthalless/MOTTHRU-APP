@@ -60,7 +60,7 @@ const atualizarApi = (
 
 const carregarApi = (callback: CallBackCarregar) => {
     console.log("carregarApi(): acionado");
-    apiMoto.get("/moto.json")
+    apiMoto.get("/moto")
         .then((response: AxiosResponse<any, any>) => {
             const lista: Moto[] = [];
             for (const chave in response.data) {
