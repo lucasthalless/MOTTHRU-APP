@@ -19,7 +19,7 @@ const LoginView: React.FC<any> = (props: any) => {
       </Modal>
 
       <Image
-        source={require('../assets/white-green-logo.png')}
+        source={require('../assets/black-green-logo.png')}
         style={loginStyles.logo}
         resizeMode="contain"
       />
@@ -43,13 +43,18 @@ const LoginView: React.FC<any> = (props: any) => {
 
         <View style={loginStyles.form}>
           <Text style={loginStyles.label}>E-MAIL</Text>
-          <TextInput value={usuario.email} secureTextEntry={true}
-            onChangeText={(txt: string) => handlerInput(txt, "email")} />
+          <TextInput
+            value={usuario.email}
+            onChangeText={(txt: string) => handlerInput(txt, "email")}
+          />
 
           <Text style={[loginStyles.label, { marginTop: 12 }]}>SENHA</Text>
           <View style={loginStyles.inputRow}>
-            <TextInput value={usuario.senha} secureTextEntry={true}
-              onChangeText={(txt: string) => handlerInput(txt, "senha")} />
+            <TextInput
+              value={usuario.senha}
+              secureTextEntry={true}
+              onChangeText={(txt: string) => handlerInput(txt, "senha")}
+            />
 
             <TouchableOpacity
               style={loginStyles.eyeButton}
