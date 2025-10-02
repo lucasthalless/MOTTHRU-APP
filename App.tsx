@@ -2,10 +2,12 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { LoginView } from './view/Login';
-import { MainNavigator } from './navegacao/navigationDefinition';
+import { MainNavigator } from './navigation/navigationDefinition';
 // import RegisterView from './view/RegisterView';
-import { MainContext } from './contexto/mainContext';
+import { MainContext } from './context/mainContext';
 import { useState } from 'react';
+import { RegisterView } from './view/Register';
+import { BottomTabs } from './navigation/homeBottomTabs';
 // import ProfileView from './view/ProfileView';
 
 const { Screen, Navigator } = MainNavigator;
@@ -29,7 +31,8 @@ export default function App() {
           <StatusBar style="auto" />
           <Navigator initialRouteName="Entrar" screenOptions={{ headerShown: false }}>
             <Screen name="Entrar" component={LoginView} />
-            {/* <Screen name="Registrar" component={RegisterView} /> */}
+            <Screen name="Home" component={BottomTabs} />
+            <Screen name="Registrar" component={RegisterView} />
           </Navigator>
         </View>
       </NavigationContainer>
