@@ -18,6 +18,9 @@ const loginStyles = StyleSheet.create({
   logo: {
     width: width * 0.6,
     height: 80,
+    marginHorizontal: "auto",
+    paddingVertical: 20,
+    flex: 1
   },
 
   card: {
@@ -116,53 +119,86 @@ const loginStyles = StyleSheet.create({
 });
 
 const homeStyles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: "#fff",
-    },
-    header: {
-        backgroundColor: "#1c1c1c",
-        paddingTop: 40,
-        paddingHorizontal: 20,
-        paddingBottom: 20,
-    },
-    welcome: {
-        color: "#fff",
-        fontSize: 14,
-    },
-    userName: {
-        color: "#fff",
-        fontSize: 16,
-        fontWeight: "bold",
-    },
-    content: {
-        flex: 1,
-        padding: 20,
-    },
-    title: {
-        fontSize: 18,
-        fontWeight: "bold",
-        marginBottom: 20,
-    },
-    buttonGrid: {
-        flexDirection: "row",
-        flexWrap: "wrap",
-        justifyContent: "space-between",
-    },
-    actionButton: {
-        backgroundColor: "#0c8f41",
-        width: "48%",
-        paddingVertical: 20,
-        borderRadius: 12,
-        marginBottom: 15,
-        justifyContent: "center",
-        alignItems: "center",
-    },
-    buttonText: {
-        color: "#fff",
-        fontWeight: "bold",
-        textAlign: "center",
-    },
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+  },
+  header: {
+    flexDirection: 'row',
+    backgroundColor: '#231f20',
+    padding: 16,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  userInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  avatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    marginRight: 12,
+  },
+  welcome: {
+    color: '#fff',
+    fontSize: 14,
+  },
+  bold: {
+    fontWeight: 'bold',
+  },
+  bell: {
+    fontSize: 22,
+    color: '#fff',
+  },
+  userName: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  content: {
+    flex: 1,
+    padding: 20,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: "bold",
+    marginBottom: 20,
+  },
+  buttonGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+  },
+  actionButton: {
+    backgroundColor: "#0c8f41",
+    width: "48%",
+    paddingVertical: 20,
+    borderRadius: 12,
+    marginBottom: 15,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  buttonText: {
+    color: "#fff",
+    fontWeight: "bold",
+    textAlign: "center",
+  },
 });
 
-export { loginStyles, homeStyles }
+const appMenuStyle = StyleSheet.create({
+  container: {
+    display: "flex",
+    flex: 1,
+    backgroundColor: "#0c8f41"
+  },
+  buttonGrid: {
+    display: "flex",
+    marginInline: 10,
+  },
+  buttonText: {
+    color: "#ebebeb",
+  }
+})
+
+export { loginStyles, homeStyles, appMenuStyle }
