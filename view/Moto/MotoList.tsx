@@ -1,10 +1,14 @@
 import React from 'react';
 import { View, Text, FlatList, StyleSheet, Image, TouchableOpacity } from 'react-native';
 import { useMotoControl } from '../../control/motoControl';
+import { MaterialIcons } from '@expo/vector-icons';
 
 const MotoListView: React.FC<any> = () => {
 
-  const { motoLista } = useMotoControl()
+  const {
+    motoLista,
+    apagar
+  } = useMotoControl()
 
   return (
     <View style={styles.container}>
@@ -15,6 +19,7 @@ const MotoListView: React.FC<any> = () => {
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
           <View style={styles.card}>
+            <MaterialIcons name='delete' color='red' onPress={() => apagar(item.id)} />
             <Text style={styles.cardTitle}>Placa: {item.placa}</Text>
             <Text>Chassi: {item.chassi}</Text>
             {item.numMotor && <Text>Número Motor: {item.numMotor}</Text>}

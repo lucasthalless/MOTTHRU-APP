@@ -12,16 +12,16 @@ const HomeView: React.FC<any> = () => {
     const { navigateToPatio } = usePatioControl();
 
     return (
-        <View style={{...homeStyles.container, backgroundColor: colors.background }}>
+        <View style={{ ...homeStyles.container, backgroundColor: theme === 'dark' ? '#000' : '#ebebeb' }}>
             <View style={homeStyles.header}>
                 <View style={homeStyles.userInfo}>
-                <Image
-                    source={require('../assets/profile.png')}
-                    style={homeStyles.avatar}
-                />
-                <Text style={homeStyles.welcome}>
-                    BEM-VINDO(A)!
-                </Text>
+                    <Image
+                        source={require('../assets/profile.png')}
+                        style={homeStyles.avatar}
+                    />
+                    <Text style={homeStyles.welcome}>
+                        BEM-VINDO(A)!
+                    </Text>
                 </View>
                 <TouchableOpacity onPress={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
                     <Text style={homeStyles.bell}>{theme === 'dark' ? '☀️' : '🌙'}</Text>
@@ -29,7 +29,12 @@ const HomeView: React.FC<any> = () => {
             </View>
 
             <View style={homeStyles.content}>
-                <Text style={homeStyles.title}>O que vamos fazer hoje?</Text>
+                <Text style={{
+                    fontSize: 18,
+                    fontWeight: "bold",
+                    marginBottom: 20,
+                    color: theme === 'dark' ? '#ebebeb' : '#000'
+                }}>O que vamos fazer hoje?</Text>
 
                 <View style={homeStyles.buttonGrid}>
                     <TouchableOpacity style={homeStyles.actionButton} onPress={navigateToMotoListagem}>
