@@ -1,10 +1,14 @@
-import { View, Text, TextInput, ActivityIndicator, Modal, Image, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
+import { View, Text, ActivityIndicator, Modal, TouchableOpacity, Dimensions } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+
 import { useUsuarioControl } from '../control/usuarioControl';
 import { loginStyles as styles } from './styles/main';
+import Input from './components/Input';
 
 const RegisterView: React.FC<any> = (props: any) => {
   const {
     loading, usuario,
+    exibirSenha, setExibirSenha,
     handlerInput, register,
     navigateLogin,
     status, mensagem
@@ -35,14 +39,14 @@ const RegisterView: React.FC<any> = (props: any) => {
 
         <View style={styles.form}>
           <Text style={styles.label}>E-MAIL</Text>
-          <TextInput
+          <Input
             value={usuario.email}
             onChangeText={(txt: string) => handlerInput(txt, "email")}
           />
 
           <Text style={[styles.label, { marginTop: 12 }]}>SENHA</Text>
           <View style={styles.inputRow}>
-            <TextInput
+            <Input
               value={usuario.senha}
               secureTextEntry={true}
               onChangeText={(txt: string) => handlerInput(txt, "senha")}
@@ -51,7 +55,9 @@ const RegisterView: React.FC<any> = (props: any) => {
             <TouchableOpacity
               style={styles.eyeButton}
               activeOpacity={0.7}
+              onPress={() => setExibirSenha(!exibirSenha)}
             >
+              <Ionicons name={!exibirSenha ? 'eye' : 'eye-off'} size={24} color="#fff" />
             </TouchableOpacity>
           </View>
 
@@ -63,7 +69,7 @@ const RegisterView: React.FC<any> = (props: any) => {
           <View style={styles.registerRow}>
             <Text style={styles.registerText}>Já tem uma conta?</Text>
             <TouchableOpacity>
-              <Text onPress={navigateLogin}> Clique aqui para fazer login</Text>
+              <Text onPress={navigateLogin}>Clique aqui para fazer login</Text>
             </TouchableOpacity>
           </View>
         </View>

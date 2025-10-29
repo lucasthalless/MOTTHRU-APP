@@ -1,14 +1,16 @@
-import { View, Text, Button, TextInput, ActivityIndicator, Modal, Image, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
+import { View, Text, Button, ActivityIndicator, Modal, Image, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useUsuarioControl } from '../control/usuarioControl';
 import { loginStyles } from './styles/main';
+import Input from './components/Input';
 
 
 const LoginView: React.FC<any> = (props: any) => {
 
   const {
     loading, usuario,
-    handlerInput, login,
-    navigateRegistro,
+    handlerInput, login, exibirSenha, setExibirSenha,
+    navigateRegistro, 
     mensagem, status
   } = useUsuarioControl();
 
@@ -21,7 +23,7 @@ const LoginView: React.FC<any> = (props: any) => {
       <Image
         source={require('../assets/black-green-logo.png')}
         style={loginStyles.logo}
-        resizeMode="contain"
+        resizeMode='contain'
       />
 
       <View style={loginStyles.card}>
@@ -43,23 +45,25 @@ const LoginView: React.FC<any> = (props: any) => {
 
         <View style={loginStyles.form}>
           <Text style={loginStyles.label}>E-MAIL</Text>
-          <TextInput
+          <Input
             value={usuario.email}
             onChangeText={(txt: string) => handlerInput(txt, "email")}
           />
 
-          <Text style={[loginStyles.label, { marginTop: 12 }]}>SENHA</Text>
+          <Text style={loginStyles.label}>SENHA</Text>
           <View style={loginStyles.inputRow}>
-            <TextInput
+            <Input
               value={usuario.senha}
-              secureTextEntry={true}
+              secureTextEntry={!exibirSenha}
               onChangeText={(txt: string) => handlerInput(txt, "senha")}
             />
 
             <TouchableOpacity
               style={loginStyles.eyeButton}
               activeOpacity={0.7}
+              onPress={() => setExibirSenha(!exibirSenha)}
             >
+              <Ionicons name={!exibirSenha ? 'eye' : 'eye-off'} size={24} color="#fff" />
             </TouchableOpacity>
           </View>
 
@@ -71,7 +75,7 @@ const LoginView: React.FC<any> = (props: any) => {
           <View style={loginStyles.registerRow}>
             <Text style={loginStyles.registerText}>Ainda não tem conta?</Text>
             <TouchableOpacity>
-              <Text onPress={navigateRegistro}> Clique aqui para se cadastrar</Text>
+              <Text onPress={navigateRegistro}>Clique aqui para se cadastrar</Text>
             </TouchableOpacity>
           </View>
         </View>

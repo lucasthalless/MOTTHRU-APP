@@ -17,6 +17,7 @@ const useUsuarioControl = () => {
     const { email, setEmail } = useContext(MainContext);
 
     const [loading, setLoading] = useState<boolean>(false);
+    const [exibirSenha, setExibirSenha] = useState<boolean>(false);
     const [mensagem, setMensagem] = useState<string>("");
     const [status, setStatus] = useState<string>("sucesso");
 
@@ -130,6 +131,7 @@ const useUsuarioControl = () => {
     return {
         usuario, usuarioErro,
         loading, mensagem, status,
+        exibirSenha, setExibirSenha,
         handlerInput, login, logout, register,
         navigateRegistro, navigateLogin
     }

@@ -1,4 +1,5 @@
 import { Dimensions, StyleSheet } from "react-native";
+import { getRelativeCoords } from "react-native-reanimated";
 
 export interface ThemeColors {
   colors: {
@@ -54,18 +55,22 @@ const loginStyles = StyleSheet.create({
   },
   logo: {
     width: width * 0.6,
-    height: 80,
     marginHorizontal: "auto",
-    paddingVertical: 20,
+    paddingTop: 20,
+    paddingBottom: 40,
+    flexGrow: 1,
+    flexShrink: 0,
   },
 
   card: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 1,
     backgroundColor: GREEN,
     marginTop: 18,
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
     paddingTop: 28,
+    paddingBottom: 12,
     paddingHorizontal: 24,
     // sombra (iOS)
     shadowColor: '#000',
@@ -90,7 +95,8 @@ const loginStyles = StyleSheet.create({
   },
 
   form: {
-    marginTop: 8,
+    display: "flex",
+    flexDirection: "column"
   },
 
   label: {
@@ -112,9 +118,8 @@ const loginStyles = StyleSheet.create({
   },
 
   inputRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
     marginBottom: 12,
+    position: "relative",
   },
 
   eyeButton: {
@@ -122,6 +127,11 @@ const loginStyles = StyleSheet.create({
     padding: 8,
     justifyContent: 'center',
     alignItems: 'center',
+    position: "absolute",
+    right: 2,
+    zIndex: 10,
+    transform: "translateY(-50%)",
+    top: "50%",
   },
 
   loginButton: {
