@@ -18,7 +18,7 @@ const MotoFormView: React.FC<any> = ({ navigation }) => {
         style={styles.input}
         placeholder="Ex: ABC-1234"
         value={moto.placa}
-        // onChangeText={txt => handlerInput(txt, 'placa')}
+      // onChangeText={txt => handlerInput(txt, 'placa')}
       />
 
       <Text style={styles.label}>CHASSI</Text>
@@ -26,7 +26,7 @@ const MotoFormView: React.FC<any> = ({ navigation }) => {
         style={styles.input}
         placeholder="Número do chassi"
         value={moto.chassi}
-        // onChangeText={txt => handlerInput(txt, 'chassi')}
+      // onChangeText={txt => handlerInput(txt, 'chassi')}
       />
 
       <Text style={styles.label}>NÚMERO DO MOTOR</Text>
@@ -34,7 +34,7 @@ const MotoFormView: React.FC<any> = ({ navigation }) => {
         style={styles.input}
         placeholder="Número do motor"
         value={moto.numMotor}
-        // onChangeText={txt => handlerInput(txt, 'motor')}
+      // onChangeText={txt => handlerInput(txt, 'motor')}
       />
 
       {/* <Text style={styles.label}>STATUS</Text>
@@ -52,22 +52,57 @@ const MotoFormView: React.FC<any> = ({ navigation }) => {
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.listButton} onPress={() => navigation.navigate('Listagem')}>
-        <Text style={styles.listText}>Ir para a listagem</Text>
+        <Text style={styles.listText}>Ir para a listageFm</Text>
       </TouchableOpacity>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0c8f41', padding: 20 },
-  title: { fontSize: 22, fontWeight: 'bold', color: 'white', marginBottom: 20 },
-  label: { fontSize: 14, fontWeight: '600', color: 'white', marginTop: 10 },
-  input: { backgroundColor: 'rgba(255,255,255,0.2)', padding: 10, borderRadius: 8, color: 'white' },
-  pickerWrapper: { backgroundColor: '#0a6f32', borderRadius: 8, marginTop: 5 },
-  saveButton: { backgroundColor: '#4CAF50', padding: 15, borderRadius: 8, marginTop: 20 },
-  saveText: { color: 'white', fontWeight: 'bold', textAlign: 'center' },
-  listButton: { backgroundColor: 'black', padding: 15, borderRadius: 8, marginTop: 10 },
-  listText: { color: 'white', fontWeight: 'bold', textAlign: 'center' },
+  container: {
+    flex: 1,
+    backgroundColor: '#0c8f41',
+    padding: 20
+  },
+  title: {
+    fontSize: 22, fontWeight: 'bold', color: 'white', marginBottom: 20
+
+  },
+  label: {
+    fontSize: 14, fontWeight: '600', color: 'white', marginTop: 10
+
+  },
+  input: {
+    backgroundColor: 'rgba(255,255,255,0.2)', padding: 10, borderRadius: 8, color: 'white'
+
+  },
+  pickerWrapper: {
+    backgroundColor: '#0a6f32',
+    borderRadius: 8,
+    marginTop: 5
+  },
+  saveButton: {
+    backgroundColor: '#4CAF50',
+    padding: 15,
+    borderRadius: 8,
+    marginTop: 20
+  },
+  saveText: {
+    color: 'white',
+    fontWeight: 'bold',
+    textAlign: 'center'
+  },
+  listButton: {
+    backgroundColor: 'black',
+    padding: 15,
+    borderRadius: 8,
+    marginTop: 10
+  },
+  listText: {
+    color: 'white',
+    fontWeight: 'bold',
+    textAlign: 'center'
+  },
 });
 
 export { MotoFormView };

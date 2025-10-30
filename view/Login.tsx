@@ -1,7 +1,7 @@
 import { View, Text, Button, ActivityIndicator, Modal, Image, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useUsuarioControl } from '../control/usuarioControl';
-import { loginStyles } from './styles/main';
+import { loginStyles, globalStyles } from './styles/main';
 import Input from './components/Input';
 
 
@@ -67,7 +67,7 @@ const LoginView: React.FC<any> = (props: any) => {
             </TouchableOpacity>
           </View>
 
-          <TouchableOpacity style={loginStyles.loginButton} onPress={login} disabled={loading}>
+          <TouchableOpacity style={globalStyles.blackButton} onPress={login} disabled={loading}>
             {loading ? <ActivityIndicator color="#fff" /> : <Text style={loginStyles.loginButtonText}>Fazer login</Text>}
           </TouchableOpacity>
 

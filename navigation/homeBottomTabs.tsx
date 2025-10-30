@@ -15,6 +15,7 @@ export function BottomTabs() {
         headerShown: false,
         tabBarStyle: {
           backgroundColor: "#231f20",
+          borderTopWidth: 0
         },
         tabBarActiveTintColor: "#0c8f41",
         tabBarIcon: () => {

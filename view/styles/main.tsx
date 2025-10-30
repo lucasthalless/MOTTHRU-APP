@@ -44,6 +44,21 @@ const LIGHT_GREEN = 'rgba(255,255,255,0.18)';
 
 const { width, height } = Dimensions.get('window');
 
+const globalStyles = StyleSheet.create({
+  greenContainer: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+  blackButton: {
+    height: 48,
+    backgroundColor: '#000000',
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 8,
+  },
+})
+
 const loginStyles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#ffffff' },
   container: { flex: 1, backgroundColor: '#ffffff' },
@@ -134,14 +149,6 @@ const loginStyles = StyleSheet.create({
     top: "50%",
   },
 
-  loginButton: {
-    height: 48,
-    backgroundColor: '#000000',
-    borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 8,
-  },
   loginButtonText: {
     color: '#fff',
     fontWeight: '700',
@@ -246,4 +253,4 @@ const appMenuStyle = StyleSheet.create({
   }
 })
 
-export { loginStyles, homeStyles, appMenuStyle }
+export { globalStyles, loginStyles, homeStyles, appMenuStyle }

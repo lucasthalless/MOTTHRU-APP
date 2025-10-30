@@ -2,7 +2,7 @@ import { View, Text, ActivityIndicator, Modal, TouchableOpacity, Dimensions } fr
 import { Ionicons } from '@expo/vector-icons';
 
 import { useUsuarioControl } from '../control/usuarioControl';
-import { loginStyles as styles } from './styles/main';
+import { globalStyles, loginStyles as styles } from './styles/main';
 import Input from './components/Input';
 
 const RegisterView: React.FC<any> = (props: any) => {
@@ -61,7 +61,7 @@ const RegisterView: React.FC<any> = (props: any) => {
             </TouchableOpacity>
           </View>
 
-          <TouchableOpacity style={styles.loginButton} onPress={register} disabled={loading}>
+          <TouchableOpacity style={globalStyles.blackButton} onPress={register} disabled={loading}>
             {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.loginButtonText}>Fazer cadastro</Text>}
           </TouchableOpacity>
 

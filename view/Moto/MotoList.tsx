@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, FlatList, StyleSheet, Image, TouchableOpacity } from 'react-native';
 import { useMotoControl } from '../../control/motoControl';
 import { MaterialIcons } from '@expo/vector-icons';
+import { globalStyles } from '../styles/main';
 
 const MotoListView: React.FC<any> = () => {
 
@@ -12,7 +13,7 @@ const MotoListView: React.FC<any> = () => {
   } = useMotoControl()
 
   return (
-    <View style={styles.container}>
+    <View style={globalStyles.greenContainer}>
       <Text>Lista de motos</Text>
 
       <FlatList
@@ -29,7 +30,7 @@ const MotoListView: React.FC<any> = () => {
         )}
       />
 
-      <TouchableOpacity onPress={navigateToMotoForm}>
+      <TouchableOpacity style={globalStyles.blackButton} onPress={navigateToMotoForm}>
         Cadastrar moto
       </TouchableOpacity>
     </View>
@@ -37,10 +38,6 @@ const MotoListView: React.FC<any> = () => {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
 
   card: {
     backgroundColor: '#f5f5f5',
